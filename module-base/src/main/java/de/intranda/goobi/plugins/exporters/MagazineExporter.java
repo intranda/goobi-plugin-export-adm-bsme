@@ -14,7 +14,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringUtils;
 import org.goobi.beans.Process;
 import org.jdom2.Document;
@@ -24,6 +23,7 @@ import org.jdom2.output.XMLOutputter;
 
 import de.intranda.goobi.plugins.AdmBsmeExportHelper;
 import de.intranda.goobi.plugins.PdfIssue;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.StorageProvider;
 import de.sub.goobi.helper.VariableReplacer;
 import de.sub.goobi.helper.exceptions.DAOException;
@@ -69,7 +69,7 @@ public class MagazineExporter {
      */
     public MagazineExporter(XMLConfiguration config, Process process, Prefs prefs, DigitalDocument dd) {
         this.config = config;
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
         this.process = process;
         this.prefs = prefs;
         this.dd = dd;

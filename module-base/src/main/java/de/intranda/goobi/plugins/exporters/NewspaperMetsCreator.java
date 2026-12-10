@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringUtils;
 import org.goobi.beans.Process;
 import org.jdom2.Document;
@@ -24,6 +23,7 @@ import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 
 import de.intranda.goobi.plugins.AdmBsmeExportHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.StorageProvider;
 import de.sub.goobi.helper.VariableReplacer;
 import de.sub.goobi.helper.XmlTools;
@@ -106,7 +106,7 @@ public class NewspaperMetsCreator {
             MetadataTypeNotAllowedException, TypeNotAllowedForParentException, SwapException, DAOException {
         problems = new ArrayList<>();
         String goobiId = String.valueOf(process.getId());
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
 
         // read configuration parameters from config file
         MetadataType purlType = prefs.getMetadataTypeByName(config.getString("/metadata/purl"));
